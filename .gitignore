@@ -1,0 +1,7 @@
+# Só o manual web vai para o repositório público.
+/*
+!/.gitignore
+!/README.md
+!/DESIGN.md
+!/manual-web/
+!/.github/
