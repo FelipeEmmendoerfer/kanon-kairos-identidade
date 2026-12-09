@@ -7,7 +7,7 @@
 <meta name="description" content="Manual de identidade visual do projeto Kanon Kairos: símbolo, construção, cores, tipografia, assinaturas e regras de uso.">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -4 125.5 131'%3E%3Crect x='-6' y='-4' width='125.5' height='131' rx='22' fill='%2314151A'/%3E%3Crect x='0' y='1.5' width='24' height='52' rx='5' fill='%23fff'/%3E%3Crect x='0' y='69.5' width='24' height='52' rx='5' fill='%23fff'/%3E%3Cpath d='M77.5 0H113.5L84.7 28.8H48.7Z M84.7 94.2H48.7L77.5 123H113.5Z' fill='%23fff'/%3E%3Ccircle cx='24' cy='61.5' r='15' fill='%237C3AED'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/plus-jakarta-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -46,7 +46,20 @@ p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}
 .corrente{display:flex;justify-content:space-between;gap:24px;font:500 13px/1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;padding-bottom:20px;border-bottom:1px solid var(--linha);color:var(--grafite)}
 .capa .corrente{border-color:var(--linha-escura);color:var(--texto-escuro-suave)}
 .capa-corpo{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:56px;padding:clamp(48px,9vh,110px) 0 56px}
-.capa-k{width:clamp(150px,19vw,250px);height:auto}
+.capa-k{width:clamp(150px,19vw,250px);height:auto;overflow:visible}
+.capa-simbolo{display:grid;gap:18px;justify-items:start}
+.capa-toca{all:unset;cursor:pointer;display:block;padding:6px}
+.capa-toca:focus-visible{outline:2px solid var(--branco);outline-offset:8px}
+.capa-k .m{transition:transform .5s var(--ease)}
+.capa-toca:hover .m0,.capa-toca:focus-visible .m0{transform:translate(-4px,-4px)}
+.capa-toca:hover .m1,.capa-toca:focus-visible .m1{transform:translate(6px,-5px)}
+.capa-toca:hover .m2,.capa-toca:focus-visible .m2{transform:translate(5px,-2px)}
+.capa-toca:hover .m4,.capa-toca:focus-visible .m4{transform:translate(5px,2px)}
+.capa-toca:hover .m5,.capa-toca:focus-visible .m5{transform:translate(6px,5px)}
+.capa-toca:hover .m6,.capa-toca:focus-visible .m6{transform:translate(-4px,4px)}
+.capa-passo{display:flex;gap:12px;align-items:baseline;margin:0;min-height:1.4em;font:500 13px/1.4 var(--f-texto);letter-spacing:.04em;color:var(--texto-escuro-suave)}
+.capa-passo .num{font:600 13px/1 var(--f-titulo);color:var(--branco)}
+.capa-passo .num:empty{display:none}
 .capa-k .m{transform-box:fill-box;transform-origin:center}
 .capa h1{font-size:clamp(3rem,7.4vw,6rem);font-weight:700;line-height:.98;letter-spacing:-.035em}
 .capa h1 span{display:block;color:var(--texto-escuro-suave);font-weight:600}
@@ -56,7 +69,7 @@ p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}
 .capa-rodape a{color:var(--branco)}
 
 @media (prefers-reduced-motion:no-preference){
-  .capa-k .m{animation:assenta 1.1s var(--ease) both}
+  .capa-k .m{animation:assenta 1.1s var(--ease) backwards}
   .capa-k .m0{--dx:-10px;--dy:-10px;animation-delay:.05s}
   .capa-k .m1{--dx:14px;--dy:-14px;animation-delay:.25s}
   .capa-k .m2{--dx:9px;--dy:-9px;animation-delay:.18s}
@@ -211,27 +224,43 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sig.vertical{flex-direction:column;gap:calc(var(--h) * 16 / 123);align-items:center;--h:110px;width:max-content}
 .sig.vertical .nome1{font:700 calc(var(--h) * .19)/1 var(--f-titulo);letter-spacing:-.025em;white-space:nowrap}
 .ass-pilha{display:grid;gap:12px}
-.versoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.versao{aspect-ratio:4/3;display:grid;place-items:center;position:relative;border:1px solid var(--linha)}
-.versao .k{height:42%;width:auto}
-.versao figcaption{position:absolute;left:14px;bottom:12px;font:500 12px/1.3 var(--f-texto)}
-.versao.escura{background:var(--obsidiana);border-color:var(--obsidiana);color:var(--texto-escuro-suave)}
-.versao.clara{background:var(--areia)}
-.versao.branca{background:var(--branco)}
 
 .ap-nota{font:500 14px/1.5 var(--f-texto);color:var(--texto-suave);max-width:66ch;margin-bottom:24px}
 .aplicacoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 12px}
 .ap{margin:0}
-.ap-grande{grid-column:1/-1}
+.ap-grande{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,640px) minmax(220px,1fr);gap:28px;align-items:end}
+.ap-grande figcaption{padding-top:0}
 .ap-img{position:relative;background:var(--grafite);border:1px solid var(--linha)}
 .ap-img img{display:block;width:100%;height:auto}
-.ap-grande .ap-img img{aspect-ratio:16/8;object-fit:cover;object-position:50% 38%}
 .selo-ia{position:absolute;top:12px;left:12px;background:var(--carbono);color:var(--branco);font:600 11px/1 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px}
 .ap figcaption{padding-top:14px;display:grid;gap:4px;font-size:14px;line-height:1.45;max-width:60ch}
 .ap figcaption b{font:600 15px/1.3 var(--f-titulo)}
 .ap figcaption span{color:var(--texto-suave)}
 .ap .ajuste{color:var(--carbono)}
 .ap .ajuste em{font-style:normal;font-weight:500}
+
+@property --pb{syntax:"<color>";inherits:true;initial-value:#14151A}
+@property --pk{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
+@property --pn{syntax:"<color>";inherits:true;initial-value:#7C3AED}
+.palco{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);border:1px solid var(--linha);background:var(--branco)}
+.palco-vista{--nucleo:var(--pn);aspect-ratio:4/3;display:grid;place-items:center;background:var(--pb);color:var(--pk);transition:--pb .6s var(--ease),--pk .6s var(--ease),--pn .6s var(--ease);touch-action:pan-y;cursor:grab;user-select:none}
+.palco-vista:active{cursor:grabbing}
+.palco-vista:focus-visible{outline:2px solid var(--carbono);outline-offset:3px}
+.palco-vista .k{height:46%;width:auto;color:var(--pk);overflow:visible}
+.palco-info{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--linha)}
+.palco-conta{margin:0;font:600 13px/1 var(--f-titulo);color:var(--texto-suave)}
+.palco-texto h4{font:600 clamp(19px,1.5vw,22px)/1.3 var(--f-titulo);letter-spacing:-.01em;margin:0 0 8px}
+.palco-texto p{margin:0;color:var(--texto-suave);font-size:16px}
+.palco-setas{display:flex;gap:8px;margin-top:auto}
+.palco-setas button{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--carbono);color:var(--carbono);transition:background-color .2s,color .2s}
+.palco-setas button:hover{background:var(--carbono);color:var(--branco)}
+.palco-setas button:focus-visible{outline:2px solid var(--carbono);outline-offset:3px}
+.palco-setas svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.palco-mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.palco-mini button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;background:var(--b);color:var(--c);border:1px solid var(--linha);position:relative}
+.palco-mini button .k{height:52%;width:auto}
+.palco-mini button[aria-pressed="true"]{outline:2px solid var(--carbono);outline-offset:2px}
+.palco-mini button:focus-visible{outline:2px solid var(--carbono);outline-offset:2px}
 
 /* ---------- 6 Uso ---------- */
 .minimos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--carbono)}
@@ -284,10 +313,13 @@ main:focus{outline:none}
   .duas,.familias{grid-template-columns:1fr}
   .duas > div + div,.familia + .familia{padding-left:0;border-left:0;border-top:1px solid var(--linha)}
   .amostras,.amostras.nucleo,.amostras.base{--cols:2}
-  .assinaturas,.versoes,.indevidos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .assinaturas,.indevidos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .assinaturas{grid-template-columns:1fr}
   .aplicacoes{grid-template-columns:1fr}
-  .ap-grande .ap-img img{aspect-ratio:auto}
+  .palco{grid-template-columns:1fr}
+  .palco-info{border-left:0;border-top:1px solid var(--linha)}
+  .ap-grande{grid-template-columns:1fr;gap:0}
+  .ap-grande figcaption{padding-top:14px}
   .minimos{grid-template-columns:1fr 1fr}
   .minimo:nth-child(3){padding-left:0;border-left:0}
   .minimo:nth-child(n+3){border-top:1px solid var(--linha)}
@@ -300,9 +332,10 @@ main:focus{outline:none}
   .sig,.ass.principal .sig{--h:80px}
 }
 @media (max-width:460px){
-  .versoes,.indevidos{grid-template-columns:1fr}
+  .indevidos{grid-template-columns:1fr}
 }
 @media print{
+  .palco-setas,.palco-mini{display:none}
   .trilho,.aviso,.alterna{display:none}
   .livro{grid-template-columns:1fr}
 }
@@ -348,9 +381,12 @@ main:focus{outline:none}
 </svg>
 
 <header class="capa escuro">
-  <div class="corrente"><span>Kanon Kairos</span><span>Manual de identidade visual · v1.0</span></div>
+  <div class="corrente"><span>Kanon Kairos</span><span>Manual de identidade visual</span></div>
   <div class="capa-corpo">
-    <svg class="k kx capa-k" data-k="capa" viewBox="0 0 113.5 123" role="img" aria-label="Símbolo Kanon Kairos"></svg>
+    <div class="capa-simbolo">
+      <button type="button" class="capa-toca" aria-describedby="capa-passo" aria-label="Montar o símbolo na ordem do diagnóstico"><svg class="k kx capa-k" data-k="capa" viewBox="0 0 113.5 123" aria-hidden="true"></svg></button>
+      <p class="capa-passo" id="capa-passo" aria-live="polite"><span class="num"></span><span class="txt">Toque no K para montá-lo na ordem do diagnóstico</span></p>
+    </div>
     <div class="capa-texto">
       <h1>Kanon Kairos<span>Manual de identidade</span></h1>
       <p>Como usar o símbolo, as cores e a tipografia do Kanon Kairos, ferramenta de diagnóstico que apoia a gestão da inovação em micro, pequenas e médias empresas com base na família ABNT NBR ISO 56000.</p>
@@ -358,7 +394,6 @@ main:focus{outline:none}
   </div>
   <div class="capa-rodape">
     <span>Universidade Federal de Lavras · DAE · DCC · Programa INOV@ÇÃO UFLA</span>
-    <a href="https://kanonkairos.ufla.br">kanonkairos.ufla.br</a>
   </div>
 </header>
 
@@ -600,13 +635,19 @@ main:focus{outline:none}
       </div>
 
       <h3 class="sub">Versões de cor</h3>
-      <div class="versoes">
-        <figure class="versao escura" style="margin:0"><svg class="k" viewBox="0 0 113.5 123" style="color:var(--branco)" aria-hidden="true"><use href="#k"/></svg><figcaption>Violeta · fundo escuro</figcaption></figure>
-        <figure class="versao escura" style="margin:0;--nucleo:var(--azul)"><svg class="k" viewBox="0 0 113.5 123" style="color:var(--branco)" aria-hidden="true"><use href="#k"/></svg><figcaption>Azul elétrico · fundo escuro</figcaption></figure>
-        <figure class="versao clara" style="margin:0"><svg class="k" viewBox="0 0 113.5 123" aria-hidden="true"><use href="#k"/></svg><figcaption>Violeta · fundo claro</figcaption></figure>
-        <figure class="versao clara" style="margin:0;--nucleo:var(--azul)"><svg class="k" viewBox="0 0 113.5 123" aria-hidden="true"><use href="#k"/></svg><figcaption>Azul elétrico · fundo claro</figcaption></figure>
-        <figure class="versao branca" style="margin:0;--nucleo:var(--carbono)"><svg class="k" viewBox="0 0 113.5 123" aria-hidden="true"><use href="#k"/></svg><figcaption>Monocromático preto</figcaption></figure>
-        <figure class="versao escura" style="margin:0;--nucleo:var(--branco)"><svg class="k" viewBox="0 0 113.5 123" style="color:var(--branco)" aria-hidden="true"><use href="#k"/></svg><figcaption>Monocromático branco</figcaption></figure>
+      <div class="palco" data-palco>
+        <div class="palco-vista" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Versões de cor do símbolo. Use as setas do teclado ou arraste para trocar.">
+          <svg class="k kx" data-k="palco" viewBox="0 0 113.5 123" aria-hidden="true"></svg>
+        </div>
+        <div class="palco-info">
+          <p class="palco-conta num" aria-hidden="true"><span data-i>1</span> / 6</p>
+          <div class="palco-texto" aria-live="polite"><h4 data-nome></h4><p data-uso></p></div>
+          <div class="palco-setas">
+            <button type="button" data-passo="-1" aria-label="Versão anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" data-passo="1" aria-label="Próxima versão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="palco-mini" role="group" aria-label="Escolher versão"></div>
+        </div>
       </div>
 
       <h3 class="sub" id="aplicacoes">Aplicações</h3>
@@ -648,7 +689,7 @@ main:focus{outline:none}
 <footer class="fim">
   <svg class="k" viewBox="0 0 113.5 123" aria-hidden="true"><use href="#k"/></svg>
   <p>Dúvidas sobre aplicação da marca: equipe Kanon Kairos, Programa INOV@ÇÃO UFLA. Coordenação: Prof. André Grützmann (DAE/DCC).</p>
-  <div class="corrente"><span>Kanon Kairos · Manual de identidade visual · Programa INOV@ÇÃO UFLA</span><span>Universidade Federal de Lavras · <a href="https://kanonkairos.ufla.br">kanonkairos.ufla.br</a></span></div>
+  <div class="corrente"><span>Kanon Kairos · Manual de identidade visual · Programa INOV@ÇÃO UFLA</span><span>Universidade Federal de Lavras</span></div>
 </footer>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
@@ -684,6 +725,82 @@ main:focus{outline:none}
     const n = s.dataset.k;
     if (/^[0-6]$/.test(n)) s.setAttribute('data-ativo', n);
   });
+
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vetor = {m0:[-1,-1],m1:[1.2,-1],m2:[1,-.4],m3:[0,0],m4:[1,.4],m5:[1.2,1],m6:[-1,1]};
+
+  // Capa: o K se monta na ordem do diagnóstico
+  const toca = document.querySelector(".capa-toca");
+  const passo = document.querySelector("#capa-passo");
+  const etapas = [["0","Sintoma relatado"],["2","Caso concreto"],["4","Perguntas de evidência"],["3","Hipótese de causa"],["1","Recomendações"],["5","Ações"],["6","Rediagnóstico em 90 dias"]];
+  let tocando = false;
+  if (toca) toca.addEventListener("click", async () => {
+    if (tocando) return; tocando = true;
+    const k = toca.querySelector("svg");
+    const mods = Object.fromEntries([...k.querySelectorAll(".m")].map(m => [m.classList[1], m]));
+    Object.values(mods).forEach(m => { m.style.animation = "none"; m.style.opacity = 0; });
+    for (const [n, nome] of etapas) {
+      passo.querySelector(".num").textContent = n;
+      passo.querySelector(".txt").textContent = nome;
+      const m = mods["m" + n], [x, y] = vetor["m" + n];
+      m.style.opacity = "";
+      if (!calmo) await m.animate(
+        [{ transform: `translate(${x*22}px,${y*22}px)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 520, easing: "cubic-bezier(.16,1,.3,1)" }).finished;
+      await new Promise(r => setTimeout(r, calmo ? 700 : 380));
+    }
+    passo.querySelector(".num").textContent = "";
+    passo.querySelector(".txt").textContent = "Do sintoma ao rediagnóstico. Toque de novo para repetir.";
+    tocando = false;
+  });
+
+  // Versões de cor em slides
+  const palco = document.querySelector("[data-palco]");
+  if (palco) {
+    const versoes = [
+      ["Violeta · fundo escuro","obsidiana","branco","violeta","Versão principal. Capas, apresentações e telas escuras."],
+      ["Azul elétrico · fundo escuro","obsidiana","branco","azul","Alternativa ao violeta para peças digitais e telas."],
+      ["Violeta · fundo claro","areia","carbono","violeta","Documentos, relatórios e papelaria."],
+      ["Azul elétrico · fundo claro","areia","carbono","azul","Alternativa ao violeta sobre fundos claros."],
+      ["Monocromático preto","branco","carbono","carbono","Impressão em uma cor, carimbo e gravação."],
+      ["Monocromático branco","obsidiana","branco","branco","Relevo, vinil e aplicação sobre fotos escuras."]
+    ];
+    const vista = palco.querySelector(".palco-vista"), mini = palco.querySelector(".palco-mini");
+    mini.innerHTML = versoes.map((v, i) => `<button type="button" aria-label="${v[0]}" style="--b:var(--${v[1]});--c:var(--${v[2]});--nucleo:var(--${v[3]})"><svg class="k" viewBox="0 0 113.5 123" aria-hidden="true" style="color:var(--c)"><use href="#k"/></svg></button>`).join("");
+    const botoes = [...mini.children];
+    let atual = 0;
+    const mostra = (i, anima = true) => {
+      atual = (i + versoes.length) % versoes.length;
+      const [nome, b, k, n, uso] = versoes[atual];
+      vista.style.setProperty("--pb", `var(--${b})`);
+      vista.style.setProperty("--pk", `var(--${k})`);
+      vista.style.setProperty("--pn", `var(--${n})`);
+      palco.querySelector("[data-i]").textContent = atual + 1;
+      palco.querySelector("[data-nome]").textContent = nome;
+      palco.querySelector("[data-uso]").textContent = uso;
+      botoes.forEach((bt, j) => bt.setAttribute("aria-pressed", j === atual));
+      if (anima && !calmo) {
+        vista.querySelectorAll(".m").forEach((m, j) => {
+          const [x, y] = vetor[m.classList[1]];
+          m.animate([{ transform: `translate(${x*7}px,${y*7}px)` }, { transform: "none" }], { duration: 560, delay: j * 25, easing: "cubic-bezier(.16,1,.3,1)" });
+        });
+        palco.querySelector(".palco-texto").animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.16,1,.3,1)" });
+      }
+    };
+    palco.querySelectorAll("[data-passo]").forEach(bt => bt.addEventListener("click", () => mostra(atual + Number(bt.dataset.passo))));
+    botoes.forEach((bt, j) => bt.addEventListener("click", () => mostra(j)));
+    vista.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); mostra(atual + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); mostra(atual - 1); }
+    });
+    let x0 = null;
+    vista.addEventListener("pointerdown", e => { x0 = e.clientX; });
+    vista.addEventListener("pointerup", e => {
+      if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) mostra(atual + (dx < 0 ? 1 : -1));
+    });
+    mostra(0, false);
+  }
 
   // Trilho: acende o módulo da seção visível
   const trilhoK = document.querySelector('svg[data-k="trilho"]');
