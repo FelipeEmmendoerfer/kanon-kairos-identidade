@@ -258,11 +258,12 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 @property --pb{syntax:"<color>";inherits:true;initial-value:#14151A}
 @property --pk{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
 @property --pn{syntax:"<color>";inherits:true;initial-value:#7C3AED}
-.palco{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);border:1px solid var(--linha);background:var(--branco)}
+.palco{max-width:100%;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);border:1px solid var(--linha);background:var(--branco)}
 .palco-vista{--nucleo:var(--pn);aspect-ratio:4/3;display:grid;place-items:center;background:var(--pb);color:var(--pk);transition:--pb .6s var(--ease),--pk .6s var(--ease),--pn .6s var(--ease);touch-action:pan-y;cursor:grab;user-select:none}
 .palco-vista:active{cursor:grabbing}
 .palco-vista:focus-visible{outline:2px solid var(--carbono);outline-offset:3px}
-.palco-vista .k{height:46%;width:auto;color:var(--pk);overflow:visible}
+.palco-vista{min-width:0}
+.palco-vista .k{width:34%;height:auto;color:var(--pk);overflow:visible}
 .palco-info{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--linha)}
 .palco-conta{margin:0;font:600 13px/1 var(--f-titulo);color:var(--texto-suave)}
 .palco-texto h4{font:600 clamp(19px,1.5vw,22px)/1.3 var(--f-titulo);letter-spacing:-.01em;margin:0 0 8px}
@@ -273,8 +274,8 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .palco-setas button:focus-visible{outline:2px solid var(--carbono);outline-offset:3px}
 .palco-setas svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .palco-mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.palco-mini button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;background:var(--b);color:var(--c);border:1px solid var(--linha);position:relative}
-.palco-mini button .k{height:52%;width:auto}
+.palco-mini button{all:unset;box-sizing:border-box;min-width:0;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;background:var(--b);color:var(--c);border:1px solid var(--linha);position:relative}
+.palco-mini button .k{width:46%;height:auto}
 .palco-mini button[aria-pressed="true"]{outline:2px solid var(--carbono);outline-offset:2px}
 .palco-mini button:focus-visible{outline:2px solid var(--carbono);outline-offset:2px}
 
@@ -334,7 +335,8 @@ main:focus{outline:none}
   .aplicacoes{grid-template-columns:1fr}
   .ap-grande{grid-template-columns:1fr;gap:0}
   .ap-grande figcaption{padding-top:14px}
-  .palco{grid-template-columns:1fr}
+  .palco{grid-template-columns:minmax(0,1fr)}
+  .palco-mini{gap:4px}
   .palco-info{border-left:0;border-top:1px solid var(--linha)}
   .minimos{grid-template-columns:1fr 1fr}
   .minimo:nth-child(3){padding-left:0;border-left:0}
