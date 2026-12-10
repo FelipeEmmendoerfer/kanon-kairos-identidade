@@ -50,13 +50,15 @@ p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}
 .capa-simbolo{display:grid;gap:18px;justify-items:start}
 .capa-toca{all:unset;cursor:pointer;display:block;padding:6px}
 .capa-toca:focus-visible{outline:2px solid var(--branco);outline-offset:8px}
-.capa-k .m{transition:transform .5s var(--ease)}
-.capa-toca:hover .m0,.capa-toca:focus-visible .m0{transform:translate(-4px,-4px)}
-.capa-toca:hover .m1,.capa-toca:focus-visible .m1{transform:translate(6px,-5px)}
-.capa-toca:hover .m2,.capa-toca:focus-visible .m2{transform:translate(5px,-2px)}
-.capa-toca:hover .m4,.capa-toca:focus-visible .m4{transform:translate(5px,2px)}
-.capa-toca:hover .m5,.capa-toca:focus-visible .m5{transform:translate(6px,5px)}
-.capa-toca:hover .m6,.capa-toca:focus-visible .m6{transform:translate(-4px,4px)}
+.capa-k .m{transition:transform .9s cubic-bezier(.22,1,.36,1);will-change:transform}
+.capa-k .m1,.capa-k .m5{transition-delay:.06s}
+.capa-toca:not(.montando):hover .m0,.capa-toca:not(.montando):focus-visible .m0{transform:translate(0,-5px)}
+.capa-toca:not(.montando):hover .m6,.capa-toca:not(.montando):focus-visible .m6{transform:translate(0,5px)}
+.capa-toca:not(.montando):hover .m2,.capa-toca:not(.montando):focus-visible .m2{transform:translate(4px,-2px)}
+.capa-toca:not(.montando):hover .m4,.capa-toca:not(.montando):focus-visible .m4{transform:translate(4px,2px)}
+.capa-toca:not(.montando):hover .m1,.capa-toca:not(.montando):focus-visible .m1{transform:translate(6px,-5px)}
+.capa-toca:not(.montando):hover .m5,.capa-toca:not(.montando):focus-visible .m5{transform:translate(6px,5px)}
+.capa-toca.montando .m{transition:none}
 .capa-passo{display:flex;gap:12px;align-items:baseline;margin:0;min-height:1.4em;font:500 13px/1.4 var(--f-texto);letter-spacing:.04em;color:var(--texto-escuro-suave)}
 .capa-passo .num{font:600 13px/1 var(--f-titulo);color:var(--branco)}
 .capa-passo .num:empty{display:none}
@@ -734,23 +736,39 @@ main:focus{outline:none}
   const passo = document.querySelector("#capa-passo");
   const etapas = [["0","Sintoma relatado"],["2","Caso concreto"],["4","Perguntas de evidência"],["3","Hipótese de causa"],["1","Recomendações"],["5","Ações"],["6","Rediagnóstico em 90 dias"]];
   let tocando = false;
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  const suave = "cubic-bezier(.22,1,.36,1)";
+  const rotulo = (n, nome) => {
+    const num = passo.querySelector(".num"), txt = passo.querySelector(".txt");
+    num.textContent = n; txt.textContent = nome;
+    if (!calmo) passo.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: suave });
+  };
   if (toca) toca.addEventListener("click", async () => {
     if (tocando) return; tocando = true;
+    toca.classList.add("montando");
     const k = toca.querySelector("svg");
     const mods = Object.fromEntries([...k.querySelectorAll(".m")].map(m => [m.classList[1], m]));
-    Object.values(mods).forEach(m => { m.style.animation = "none"; m.style.opacity = 0; });
+    const todos = Object.values(mods);
+    todos.forEach(m => { m.getAnimations().forEach(a => a.cancel()); m.style.animation = "none"; });
+    // 1. as peças saem juntas, sem corte seco
+    if (!calmo) await Promise.all(todos.map(m => m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" }).finished));
+    todos.forEach(m => { m.getAnimations().forEach(a => a.cancel()); m.style.opacity = 0; });
+    await espera(calmo ? 0 : 180);
+    // 2. cada etapa entra deslizando, com a seguinte começando antes da anterior terminar
+    const entradas = [];
     for (const [n, nome] of etapas) {
-      passo.querySelector(".num").textContent = n;
-      passo.querySelector(".txt").textContent = nome;
       const m = mods["m" + n], [x, y] = vetor["m" + n];
+      rotulo(n, nome);
       m.style.opacity = "";
-      if (!calmo) await m.animate(
-        [{ transform: `translate(${x*22}px,${y*22}px)`, opacity: 0 }, { transform: "none", opacity: 1 }],
-        { duration: 520, easing: "cubic-bezier(.16,1,.3,1)" }).finished;
-      await new Promise(r => setTimeout(r, calmo ? 700 : 380));
+      if (calmo) { await espera(650); continue; }
+      entradas.push(m.animate(
+        [{ transform: `translate(${x*12}px,${y*12}px)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 1100, easing: suave, fill: "backwards" }).finished);
+      await espera(n === "3" ? 620 : 460);
     }
-    passo.querySelector(".num").textContent = "";
-    passo.querySelector(".txt").textContent = "Do sintoma ao rediagnóstico. Toque de novo para repetir.";
+    await Promise.all(entradas);
+    rotulo("", "Do sintoma ao rediagnóstico. Toque de novo para repetir.");
+    toca.classList.remove("montando");
     tocando = false;
   });
 
